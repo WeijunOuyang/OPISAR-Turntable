@@ -40,7 +40,7 @@ raw/                # original per-view zips, one zip = one (az, el) view = 5 .m
 
 ## Data access
 
-This repository hosts the metadata (, , ), the protocol definitions, the verification script and a metadata release. The image array  (8.92 GB) is distributed as 1.9 GB split volumes: run  on the full array (see  regeneration notes) or request the split volumes; the  file verifies reassembly.
+This repository hosts the metadata (`index.csv`, `prep_stats.json`, `splits.json`), the protocol definitions, the verification script and a metadata release (tag `v1-meta`). The image array `images_f16.npy` (8.92 GB) is distributed as 1.9 GB split volumes: run `bash package_dataset.sh processed release` on the full array (see `raw/` regeneration notes) or request the split volumes; the `SHA256SUMS` file verifies reassembly.
 
 Verification and packaging: `python verify_dataset.py .` (structure checks, seconds) and `bash package_dataset.sh processed release` (1.9 GB split volumes + SHA256SUMS). Release assets: `index.csv`, `prep_stats.json`, `splits.json`, `targets_stats.csv` and the split `images_f16.npy` volumes.
 
